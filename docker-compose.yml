@@ -1,0 +1,96 @@
+# version: "3.8"
+
+# services:
+#   formdb:
+#     image: mysql:8.0
+#     container_name: formdb_container
+#     environment:
+#       - MYSQL_ROOT_PASSWORD=${DB_PASSWORD}
+#       - MYSQL_DATABASE=${DB_DATABASE}
+#     ports:
+#       - "${FORWARD_DB_PORT}:3306"
+#     volumes:
+#       - formdb:/var/lib/mysql
+#     restart: unless-stopped
+#     command:
+#       - --default-authentication-plugin=mysql_native_password
+#     healthcheck:
+#       test: ["CMD","mysqladmin", "ping", "-h","localhost", "-u","root","-p${DB_PASSWORD}"]
+#       interval: 10s
+#       timeout: 5s
+#       retries: 15
+#       start_period: 60s
+
+#   formdb_app:
+#     container_name: formdb_app
+#     build: .
+#     ports:
+#       - "8009:8000"
+#     environment:
+#       - DB_HOST=${DB_HOST}
+#       - DB_PORT=${DB_PORT}
+#       - DB_USER=${DB_USER}
+#       - DB_PASSWORD=${DB_PASSWORD}
+#       - DB_DATABASE=${DB_DATABASE}
+
+#     volumes:
+#       - ./app:/app/app
+#     depends_on:
+#       formdb:
+#         condition: service_healthy
+#     restart: unless-stopped
+
+# volumes:
+#   formdb:
+
+
+version: "3.8"
+
+services:
+  formdb:
+    image: mysql:8.0
+    container_name: formdb_container
+    environment:
+      - MYSQL_ROOT_PASSWORD=${DB_PASSWORD}
+      - MYSQL_DATABASE=${DB_DATABASE}
+    ports:
+      - "${FORWARD_DB_PORT}:3306"
+    volumes:
+      - formdb:/var/lib/mysql
+    restart: unless-stopped
+    command:
+      - --default-authentication-plugin=mysql_native_password
+    healthcheck:
+      test: ["CMD","mysqladmin", "ping", "-h","localhost", "-u","root","-p${DB_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 60s
+
+  formdb_app:
+    container_name: formdb_app
+    build: .
+    ports:
+      - "8009:8000"
+    environment:
+      - DB_HOST=${DB_HOST}
+      - DB_PORT=${DB_PORT}
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_DATABASE=${DB_DATABASE}
+
+      # ✅ Added Auth0 variables
+      - AUTH0_DOMAIN=${AUTH0_DOMAIN}
+      - AUTH0_CLIENT_ID=${AUTH0_CLIENT_ID}
+      - AUTH0_CLIENT_SECRET=${AUTH0_CLIENT_SECRET}
+      - AUTH0_CALLBACK_URL=${AUTH0_CALLBACK_URL}
+
+    volumes:
+      - ./app:/app/app
+    depends_on:
+      formdb:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  formdb:
