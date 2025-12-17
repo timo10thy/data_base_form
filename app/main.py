@@ -4,6 +4,7 @@ from app.route.database import engine
 from app.route import user
 from app.route import auth
 from app.route import autho
+from app.route import admin
 from .models.user import Users
 from .models.basemodel import Base
 import logging
@@ -30,6 +31,7 @@ app.add_middleware(
 app.include_router(user.router)
 app.include_router(auth.router)
 app.include_router(autho.router)
+app.include_router(admin.router)
 
 
 @app.get("/")

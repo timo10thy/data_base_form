@@ -18,12 +18,13 @@ router = APIRouter(prefix="/user", tags=["Users"])
 
 db_dependency = Annotated[Session, Depends(get_db)]
 
-UPLOAD_DIR = "app/static/uploads"
+UPLOAD_DIR = "app/static/uploads"   
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 
 @router.post("/create", response_model = UserResponse, status_code = status.HTTP_201_CREATED)
 def create_user(user_data: UserCreate, db:db_dependency):
+
     try:
         email_exist = db.query(Users).filter(Users.email == user_data.email).first()
         if email_exist:
@@ -39,6 +40,7 @@ def create_user(user_data: UserCreate, db:db_dependency):
             username=  user_data.username,
             password= hashed_password,
             gender = user_data.gender,
+            role="USER"
         )
         db.add(new_user)
         db.commit()
@@ -71,6 +73,7 @@ async def update_user(
 ):
     if not current_user:
         raise HTTPException(status_code=403, detail="Unauthorized")
+    
 
     image_ext = image.filename.split(".")[-1]
     image_name = f"{uuid4()}.{image_ext}"

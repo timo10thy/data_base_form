@@ -9,14 +9,14 @@ class UserCreate(BaseModel):
     email: str
     username: str
     password:str
-    gender: str
-    
+    gender: str    
 class UserResponse(BaseModel):
     id:int
     name:str
     email: str
     username: str   
     gender: str
+    role: str
     image:Optional[str]
     created_at: datetime
     update_at: datetime
