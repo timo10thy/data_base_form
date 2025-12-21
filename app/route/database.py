@@ -11,6 +11,7 @@ DB_PORT = os.getenv('DB_PORT')
 DB_DATABASE = os.getenv('DB_DATABASE')
 
 # Retry loop to wait for MySQL to be ready
+
 retries = 10
 while retries > 0:
     try:

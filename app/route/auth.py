@@ -62,3 +62,4 @@ def get_me(current_user = Depends(AuthMiddleware)):
         "email": current_user.email,
     }
 
+

@@ -32,8 +32,8 @@ async def callback(request: Request, db: Session = Depends(get_db)):
             name=name,
             email=email,
             username=email.split("@")[0],
-            password="",  # no password needed
-            gender="M"    # optional
+            password="",  
+            gender="M"    
         )
         db.add(user)
         db.commit()
@@ -55,11 +55,4 @@ async def callback(request: Request, db: Session = Depends(get_db)):
         "email": user.email
     }
 
-# Current user info
-# @router.get("/me")
-# def get_me(current_user = Depends(AuthMiddleware)):
-#     return {
-#         "id": current_user.id,
-#         "name": current_user.name,
-#         "email": current_user.email,
-#     }
+

@@ -21,10 +21,9 @@ app = FastAPI(
     description="registration form"
 )
 
-# ⭐ REQUIRED FOR AUTH0 SESSION STORAGE
 app.add_middleware(
     SessionMiddleware,
-    secret_key=os.getenv("JWT_SECRET_KEY")  # must be a REAL secret, not a command
+    secret_key=os.getenv("JWT_SECRET_KEY")  
 )
 
 # Routers
